@@ -264,7 +264,7 @@ export function Dropdown(props: DropdownProps) {
 
         return (
           <StyledDropdown
-            {...getRootProps({ refKey: 'innerRef' })}
+            {...getRootProps()}
             style={style}
             isFixedDropdown={isFixedDropdown}
           >

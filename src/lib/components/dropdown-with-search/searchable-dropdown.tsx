@@ -89,6 +89,15 @@ const Item = styled.div<{ selected: boolean }>(({ theme, selected }) => ({
   fontWeight: selected ? 600 : 400,
 }));
 
+const ArrowButton = styled.button({
+  display: 'flex',
+  alignItems: 'center',
+  background: 'transparent',
+  border: 0,
+  padding: 0,
+  cursor: 'pointer',
+});
+
 const ArrowSvg = styled(SvgIcon)(({ theme }) => ({
   marginRight: '16px',
   path: {
@@ -132,7 +141,6 @@ export const SearchableDropdown = ({
 }: SearchableDropdownProps) => {
   const [searchedValue, setSearchedValue] = useState('');
   const [isOpen, setIsOpen] = useState(false);
-  const [rotate, setRotate] = useState(false);
   const [icon, setIcon] = useState<React.ReactElement | null>(null);
 
   const inputRef = useRef(null);
@@ -146,12 +154,6 @@ export const SearchableDropdown = ({
   useEffect(() => {
     value.icon && setIcon(value.icon);
   }, [value]);
-
-  useEffect(() => {
-    if (isOpen === rotate) return;
-
-    setRotate(isOpen);
-  }, [isOpen]);
 
   const selectOption = (option) => {
     setSearchedValue('');
@@ -206,7 +208,17 @@ export const SearchableDropdown = ({
             fontSize={fontSize}
             icon={Boolean(icon)}
           />
-          <ArrowSvg src={rotate ? UpIcon : DownIcon} />
+          <ArrowButton
+            type="button"
+            aria-label={isOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={isOpen}
+            onClick={(event) => {
+              event.stopPropagation();
+              setIsOpen((open) => !open);
+            }}
+          >
+            <ArrowSvg src={isOpen ? UpIcon : DownIcon} aria-hidden="true" />
+          </ArrowButton>
         </StyledContentRow>
       </FlexRow>
 
