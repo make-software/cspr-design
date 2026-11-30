@@ -1,7 +1,5 @@
 import { createIntl, createIntlCache } from '@formatjs/intl';
 import { formatDistanceToNowStrict, formatISO } from 'date-fns';
-import i18next from 'i18next';
-
 import { az, enUS, es, fr, nl, pl, ru, tr, uk, vi } from 'date-fns/locale';
 
 import { isBrowserSupportRelativeDateFormat } from './detect-browser';
@@ -139,9 +137,8 @@ export const formatPercentage = (
   return value.toFixed(precision || 2);
 };
 
-export const formatTimestamp = (value: string): string => {
+export const formatTimestamp = (value: string, locale = 'en'): string => {
   const date = new Date(value);
-  const locale = i18next.language || 'en';
   const nativeIntl = new Intl.DateTimeFormat(locale, {
     month: 'short',
     day: 'numeric',
@@ -177,15 +174,15 @@ const formatDistance = (token, count, options) => {
     .replace('.', '');
 };
 
-export const formatTimestampAge = (value: string): string => {
+export const formatTimestampAge = (value: string, locale = 'en'): string => {
   const date = new Date(value);
   const isSupportedLanguageAndBrowser =
-    i18next.language !== 'az' && isBrowserSupportRelativeDateFormat;
+    locale !== 'az' && isBrowserSupportRelativeDateFormat;
 
   return `${formatDistanceToNowStrict(date, {
     addSuffix: true,
     locale: {
-      ...Locale[i18next.language],
+      ...Locale[locale],
       ...(isSupportedLanguageAndBrowser && {
         formatDistance,
       }),
