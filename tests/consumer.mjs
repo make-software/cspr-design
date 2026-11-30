@@ -13,7 +13,10 @@ import { spawnSync } from 'node:child_process';
 import assert from 'node:assert/strict';
 
 const repo = fileURLToPath(new URL('../', import.meta.url));
-const consumer = mkdtempSync(join(tmpdir(), 'cspr-design-consumer-'));
+// macOS tmpdir() is /var/..., a symlink to /private/var/...; the install-path check needs the real path.
+const consumer = realpathSync(
+  mkdtempSync(join(tmpdir(), 'cspr-design-consumer-')),
+);
 const env = { ...process.env, NODE_PATH: '', NODE_OPTIONS: '' };
 function run(command, args, cwd = repo) {
   const result = spawnSync(command, args, { cwd, env, encoding: 'utf8' });
@@ -46,7 +49,7 @@ writeFileSync(
         // SC5's unbounded Babel plugin range otherwise selects newer React Native peers.
         // This matches the library build fixture; it is NOT a library-wide fix.
         'babel-plugin-styled-components': '2.1.4',
-        vite: '7.0.6',
+        vite: '7.3.7',
         '@playwright/test': '1.63.0',
       },
     },
