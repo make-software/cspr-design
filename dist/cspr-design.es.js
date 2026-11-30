@@ -39183,7 +39183,7 @@ function ane(r) {
           whiteSpace: "nowrap",
           textOverflow: "ellipsis"
         }, children: D(ae) || u }),
-        /* @__PURE__ */ B(vn, { src: u8, rotate: ne, onKeyDown: (V) => {
+        /* @__PURE__ */ B(vn, { src: u8, rotate: !ne, onKeyDown: (V) => {
           V.key === "Enter" && fe();
         }, tabIndex: 0, alt: "Arrow icon", role: "img", "aria-labelledby": i, "aria-haspopup": "listbox", "aria-expanded": ne })
       ] }),
