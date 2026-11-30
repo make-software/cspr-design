@@ -37818,7 +37818,7 @@ function lte(r) {
           whiteSpace: "nowrap",
           textOverflow: "ellipsis"
         }, children: V(ce) || l }),
-        /* @__PURE__ */ N(gn, { src: K6, rotate: re, onKeyDown: (U) => {
+        /* @__PURE__ */ N(gn, { src: K6, rotate: !re, onKeyDown: (U) => {
           U.key === "Enter" && fe();
         }, tabIndex: 0, alt: "Arrow icon", role: "img", "aria-labelledby": i, "aria-haspopup": "listbox", "aria-expanded": re })
       ] }),

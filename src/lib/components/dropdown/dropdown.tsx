@@ -301,7 +301,7 @@ export function Dropdown(props: DropdownProps) {
               </BodyText>
               <SvgIcon
                 src={UpIcon}
-                rotate={isOpen}
+                rotate={!isOpen}
                 onKeyDown={(ev) => {
                   if (ev.key === 'Enter') {
                     handleFocus(ev);
