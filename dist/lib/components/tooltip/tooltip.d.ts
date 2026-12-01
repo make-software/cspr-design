@@ -7,7 +7,7 @@ type StyledReactTooltipProps = {
     padding?: string;
 };
 export interface TooltipProps extends BaseProps {
-    tooltipContent?: JSX.Element | string | null;
+    tooltipContent?: React.ReactElement | string | null;
     caption?: string | null;
     additionalBlock?: React.ReactElement<any> & any;
     children?: React.ReactElement<any> & any;

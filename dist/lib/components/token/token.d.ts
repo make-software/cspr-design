@@ -1,3 +1,4 @@
+import { default as React } from 'react';
 export interface TokenProps {
     amount?: string | null;
     precision: number;
@@ -5,6 +6,6 @@ export interface TokenProps {
     ticker: string;
     hideCurrency?: boolean;
 }
-export declare function Token({ amount, precision, decimals, ticker, hideCurrency, }: TokenProps): import("react/jsx-runtime").JSX.Element;
+export declare function Token({ amount, precision, decimals, ticker, hideCurrency, }: TokenProps): React.JSX.Element;
 export default Token;
 //# sourceMappingURL=token.d.ts.map

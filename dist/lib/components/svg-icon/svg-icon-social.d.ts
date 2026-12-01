@@ -5,7 +5,7 @@ export type SvgIconSocialProps = BaseProps & Omit<React.AnchorHTMLAttributes<HTM
     socialMediaType: SocialMediaType;
     userId: string;
 };
-export declare const SvgIconSocial: React.ForwardRefExoticComponent<BaseProps & Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, "color" | "href" | keyof BaseProps> & {
+export declare const SvgIconSocial: React.ForwardRefExoticComponent<BaseProps & Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, "color" | keyof BaseProps | "href"> & {
     socialMediaType: SocialMediaType;
     userId: string;
 } & React.RefAttributes<HTMLAnchorElement>>;

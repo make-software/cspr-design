@@ -1,4 +1,4 @@
-import { ReactNode } from 'react';
+import { default as React, ReactNode } from 'react';
 export declare enum TextRowType {
     'Text' = "text",
     'Hash' = "hash",
@@ -15,6 +15,6 @@ export interface TextRowProps {
     labelIcon?: ReactNode;
     labelTooltipText?: string | undefined;
 }
-export declare function TextRow(props: TextRowProps): import("react/jsx-runtime").JSX.Element;
+export declare function TextRow(props: TextRowProps): React.JSX.Element;
 export default TextRow;
 //# sourceMappingURL=text-row.d.ts.map

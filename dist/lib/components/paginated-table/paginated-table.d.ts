@@ -34,6 +34,6 @@ export type PaginatedTableProps<Entity> = {
     hideRowsPerPage?: boolean;
     totalRowsLabel?: string;
 };
-export declare const PaginatedTable: <Entity>({ data, loading, error, renderDataHeaders, renderPaginatedData, tableRowType, ...props }: PaginatedTableProps<Entity>) => import("react/jsx-runtime").JSX.Element;
+export declare const PaginatedTable: <Entity>({ data, loading, error, renderDataHeaders, renderPaginatedData, tableRowType, ...props }: PaginatedTableProps<Entity>) => React.JSX.Element;
 export default PaginatedTable;
 //# sourceMappingURL=paginated-table.d.ts.map

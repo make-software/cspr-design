@@ -15,6 +15,6 @@ type DeployActionDataProviderProps = {
     getContractInfoByHash?: (contractHash: string) => ContractResult | null | undefined;
     csprLiveDomainPath: string;
 };
-export declare const DeployActionDataProvider: (props: PropsWithChildren<DeployActionDataProviderProps>) => import("react/jsx-runtime").JSX.Element;
+export declare const DeployActionDataProvider: (props: PropsWithChildren<DeployActionDataProviderProps>) => React.JSX.Element;
 export {};
 //# sourceMappingURL=deploy-action-context.d.ts.map

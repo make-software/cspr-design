@@ -1,4 +1,4 @@
-import { ReactNode } from 'react';
+import { default as React, ReactNode } from 'react';
 import { BaseProps, LabelFontSize } from '../../types';
 export interface TextareaProps extends BaseProps {
     disabled?: boolean;
@@ -17,6 +17,6 @@ export interface TextareaProps extends BaseProps {
     error?: boolean;
     validationText?: string | null;
 }
-export declare function Textarea({ id, className, style, disabled, label, rightLabel, suffixIcon, prefixIcon, error, validationText, onFocus, labelFontSize, ...restProps }: TextareaProps): import("react/jsx-runtime").JSX.Element;
+export declare function Textarea({ id, className, style, disabled, label, rightLabel, suffixIcon, prefixIcon, error, validationText, onFocus, labelFontSize, ...restProps }: TextareaProps): React.JSX.Element;
 export default Textarea;
 //# sourceMappingURL=textarea.d.ts.map

@@ -126,7 +126,7 @@ export type MultiSelectDropdownEventValue = {
 export interface MultiSelectInputProps extends BaseProps {
   value?: MultiSelectDropdownValue[];
   items: MultiSelectDropdownValue[];
-  label?: string | JSX.Element;
+  label?: string | React.ReactElement;
   placeholder?: string;
   disabled?: boolean;
   onAddItem?: (ev: MultiSelectDropdownEventValue) => void;
