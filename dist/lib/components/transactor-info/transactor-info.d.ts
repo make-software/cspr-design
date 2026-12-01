@@ -1,3 +1,4 @@
+import { default as React } from 'react';
 import { AvatarProps } from '../avatar/avatar';
 import { AccountCentralizedInfo, AccountInfoResult, DeployContractPackageResult, TransactorHashType } from '../../types/types';
 import { Size } from '../../types.ts';
@@ -19,6 +20,6 @@ interface TransactorInfoProps {
     withName?: boolean;
     csprLiveDomainPath: string;
 }
-export declare const TransactorInfo: ({ type, accountInfo, contractPackage, publicKey, hash, csprName, loading, hashLength, hashFontSize, minifiedCopyNotification, avatarSize, withName, csprLiveDomainPath, }: TransactorInfoProps) => import("react/jsx-runtime").JSX.Element;
+export declare const TransactorInfo: ({ type, accountInfo, contractPackage, publicKey, hash, csprName, loading, hashLength, hashFontSize, minifiedCopyNotification, avatarSize, withName, csprLiveDomainPath, }: TransactorInfoProps) => React.JSX.Element;
 export default TransactorInfo;
 //# sourceMappingURL=transactor-info.d.ts.map

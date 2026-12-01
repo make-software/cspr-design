@@ -393,7 +393,7 @@ export interface MultiSelectDropdownProps extends BaseProps {
   id?: string;
   value?: MultiDropdownValue[];
   items: MultiDropdownValue[];
-  label?: string | JSX.Element;
+  label?: string | React.ReactElement;
   placeholder?: string;
   disabled?: boolean;
   onChange?: (ev: DropdownEventValue) => void;

@@ -56,3 +56,23 @@ test('pointer open/close, hoverable content, non-button keyboard anchor', async 
   await page.keyboard.press('Shift+Tab');
   await expect(page.getByRole('tooltip')).toHaveText('Text details');
 });
+
+test('dialog focus, dropdown selection, inline SVG and table skeletons', async ({
+  page,
+}) => {
+  await page.goto('/tests/browser/?compatibility');
+  const opener = page.getByRole('button', { name: 'Open dialog' });
+  await opener.click();
+  await expect(page.getByRole('dialog')).toContainText('Confirm transfer');
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  await expect(opener).toBeFocused();
+  const dropdown = page.getByRole('combobox');
+  await dropdown.focus();
+  await dropdown.press('ArrowDown');
+  await expect(page.getByRole('option', { name: 'Casper' })).toBeVisible();
+  await dropdown.press('Enter');
+  await expect(dropdown).toContainText('Casper');
+  await expect(dropdown.locator('svg').first()).toBeVisible();
+  await expect(page.locator('tbody .react-loading-skeleton')).toHaveCount(20);
+});

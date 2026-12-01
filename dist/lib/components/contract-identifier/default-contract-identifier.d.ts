@@ -1,3 +1,4 @@
+import { default as React } from 'react';
 import { AvatarProps } from '../avatar/avatar';
 import { DeployContractPackageResult } from '../../types/types';
 import { BodyTextProps } from '../body-text/body-text';
@@ -8,7 +9,7 @@ export declare const UnknownContractInfo: ({ hash, iconSize, hashFontSize, hashL
     hashFontSize?: BodyTextProps["scale"];
     hashLength?: HashLength;
     path: string;
-}) => import("react/jsx-runtime").JSX.Element | null;
+}) => React.JSX.Element | null;
 interface DefaultContractIdentifierProps {
     hash: string;
     contractPackage?: DeployContractPackageResult;
@@ -19,6 +20,6 @@ interface DefaultContractIdentifierProps {
     loading?: boolean;
     path: string;
 }
-export declare const DefaultContractIdentifier: ({ hash, contractPackage, hideContractType, hashLength, avatarSize, hashFontSize, loading, path, }: DefaultContractIdentifierProps) => import("react/jsx-runtime").JSX.Element;
+export declare const DefaultContractIdentifier: ({ hash, contractPackage, hideContractType, hashLength, avatarSize, hashFontSize, loading, path, }: DefaultContractIdentifierProps) => React.JSX.Element;
 export {};
 //# sourceMappingURL=default-contract-identifier.d.ts.map

@@ -1,3 +1,4 @@
+import { default as React } from 'react';
 import { DeployTransferResult } from '../../../types/types';
 interface TransferActionRowProps {
     timeTransactionCurrencyRate: number;
@@ -6,6 +7,6 @@ interface TransferActionRowProps {
     actionPoolAccountHash: string | undefined;
     renderAsResultAction?: boolean;
 }
-declare const TransferActionRow: ({ timeTransactionCurrencyRate, transfer, loading, actionPoolAccountHash, renderAsResultAction, }: TransferActionRowProps) => import("react/jsx-runtime").JSX.Element;
+declare const TransferActionRow: ({ timeTransactionCurrencyRate, transfer, loading, actionPoolAccountHash, renderAsResultAction, }: TransferActionRowProps) => React.JSX.Element;
 export default TransferActionRow;
 //# sourceMappingURL=TransferActionRow.d.ts.map

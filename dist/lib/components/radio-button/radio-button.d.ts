@@ -9,6 +9,6 @@ export interface RadioButtonProps extends BaseProps {
     disabled?: boolean;
     size: number;
 }
-export declare const RadioButton: ({ selected, onChange, label, value, disabled, color, size, }: RadioButtonProps) => import("react/jsx-runtime").JSX.Element;
+export declare const RadioButton: ({ selected, onChange, label, value, disabled, color, size, }: RadioButtonProps) => React.JSX.Element;
 export default RadioButton;
 //# sourceMappingURL=radio-button.d.ts.map

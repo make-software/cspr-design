@@ -1,3 +1,4 @@
+import { default as React } from 'react';
 import { BaseProps } from '../../types';
 export type DropdownValue = {
     value: string;
@@ -23,7 +24,7 @@ export interface DropdownProps extends BaseProps {
     noItemsMessage?: string;
     isFixedDropdown?: boolean;
 }
-export declare function Dropdown(props: DropdownProps): import("react/jsx-runtime").JSX.Element;
+export declare function Dropdown(props: DropdownProps): React.JSX.Element;
 export type MultiDropdownValue = {
     label: string;
     chipLabel?: string;
@@ -34,7 +35,7 @@ export interface MultiSelectDropdownProps extends BaseProps {
     id?: string;
     value?: MultiDropdownValue[];
     items: MultiDropdownValue[];
-    label?: string | JSX.Element;
+    label?: string | React.ReactElement;
     placeholder?: string;
     disabled?: boolean;
     onChange?: (ev: DropdownEventValue) => void;
@@ -43,6 +44,6 @@ export interface MultiSelectDropdownProps extends BaseProps {
     onClearAllItems?: (ev: DropdownEventValue) => void;
     isFixedDropdown?: boolean;
 }
-export declare function MultiSelectDropdown(props: MultiSelectDropdownProps): import("react/jsx-runtime").JSX.Element;
+export declare function MultiSelectDropdown(props: MultiSelectDropdownProps): React.JSX.Element;
 export default Dropdown;
 //# sourceMappingURL=dropdown.d.ts.map

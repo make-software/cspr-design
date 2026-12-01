@@ -3,6 +3,6 @@ export type ClickAwayProps = {
     callback: () => void;
 };
 export declare function useClickAway({ eventType, callback }: ClickAwayProps): {
-    ref: import('react').RefObject<HTMLDivElement>;
+    ref: import('react').RefObject<HTMLDivElement | null>;
 };
 //# sourceMappingURL=use-click-away.d.ts.map
