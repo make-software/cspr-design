@@ -21,6 +21,6 @@ export interface StatusMessageProps {
      * NOTE: default color will not work in that case */
     variant?: 'default' | 'filled';
 }
-export declare const Alert: (props: StatusMessageProps) => import("react/jsx-runtime").JSX.Element;
+export declare const Alert: (props: StatusMessageProps) => React.JSX.Element;
 export default Alert;
 //# sourceMappingURL=alert.d.ts.map

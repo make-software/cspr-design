@@ -14,6 +14,8 @@ CSPR.design is a React-based UI component library powering the CSPR.suite applic
 
 ## Get started
 
+Use matching React and React DOM versions from the 18.3.x or 19.x release line with styled-components 5.3.11.
+
 Install from [NPM](https://www.npmjs.com/package/@make-software/cspr-design) to access ready-to-use components that bring the beloved [Casper blockchain](https://casper.network) community UI to your dApp:
 
 ```bash

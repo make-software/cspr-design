@@ -9,8 +9,8 @@ import FlexRow from '../flex-row/flex-row';
 export interface TableDataHeaderProps extends BaseProps {
   align?: 'left' | 'right' | 'center';
   fitContent?: boolean;
-  tooltipText?: JSX.Element | string | undefined;
-  icon?: JSX.Element | undefined;
+  tooltipText?: React.ReactElement | string | undefined;
+  icon?: React.ReactElement | undefined;
   fixedWidthRem?: number;
 }
 

@@ -1,9 +1,10 @@
+import { default as React } from 'react';
 import { DeployContractPackageResult, TransactorHashType } from '../../../types/types';
 export declare const UpdateMetadataNFTAction: ({ actionName, nftTokenIds, contractPackage, }: {
     actionName: any;
     nftTokenIds: any;
     contractPackage: any;
-}) => import("react/jsx-runtime").JSX.Element;
+}) => React.JSX.Element;
 interface NftActionRowProps {
     actionName: string | undefined;
     contractPrefix?: string | null;
@@ -17,6 +18,6 @@ interface NftActionRowProps {
     to_public_key?: string | null;
     to_type?: TransactorHashType | null;
 }
-export declare const NftActionRow: ({ actionName, contractPrefix, senderPrefix, nftTokenIds, contract_package, from_public_key, from_hash, from_type, to_hash, to_public_key, to_type, }: NftActionRowProps) => import("react/jsx-runtime").JSX.Element;
+export declare const NftActionRow: ({ actionName, contractPrefix, senderPrefix, nftTokenIds, contract_package, from_public_key, from_hash, from_type, to_hash, to_public_key, to_type, }: NftActionRowProps) => React.JSX.Element;
 export {};
 //# sourceMappingURL=NftActionRow.d.ts.map

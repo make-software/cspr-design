@@ -8,6 +8,6 @@ export interface CopyProps {
     minified?: boolean;
     variation?: CopyColor;
 }
-export declare const Copy: ({ value, label, copiedLabel, variation, styles, minified, }: CopyProps) => import("react/jsx-runtime").JSX.Element;
+export declare const Copy: ({ value, label, copiedLabel, variation, styles, minified, }: CopyProps) => React.JSX.Element;
 export default Copy;
 //# sourceMappingURL=copy.d.ts.map

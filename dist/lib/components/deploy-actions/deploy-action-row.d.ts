@@ -1,3 +1,4 @@
+import { default as React } from 'react';
 import { AccountInfoResult, ContractResult, DataResponse, Deploy, DeployContractPackageResult, GetDeployResult } from '../../types/types';
 export type ActionIdentificationHashesType = {
     auction_manager_contract_hash?: string;
@@ -15,13 +16,13 @@ export interface DeployActionRowComponentProps {
     loading: boolean;
     actionIdentificationHashes: ActionIdentificationHashesType;
 }
-export declare const DeployActionRowComponent: ({ deploy, deployRawData, loading, actionIdentificationHashes, }: DeployActionRowComponentProps) => import("react/jsx-runtime").JSX.Element;
+export declare const DeployActionRowComponent: ({ deploy, deployRawData, loading, actionIdentificationHashes, }: DeployActionRowComponentProps) => React.JSX.Element;
 type DeployActionRowProps = DeployActionRowComponentProps & {
     getAccountInfo: (publicKey: string) => AccountInfoResult | null | undefined;
     getContractInfoByHash?: (contractHash: string) => ContractResult | null | undefined;
     getContractPackageInfoByHash?: (contractPackageHash: string) => DeployContractPackageResult | null | undefined;
     csprLiveDomainPath: string;
 };
-export declare const DeployActionRow: (props: DeployActionRowProps) => import("react/jsx-runtime").JSX.Element;
+export declare const DeployActionRow: (props: DeployActionRowProps) => React.JSX.Element;
 export default DeployActionRow;
 //# sourceMappingURL=deploy-action-row.d.ts.map

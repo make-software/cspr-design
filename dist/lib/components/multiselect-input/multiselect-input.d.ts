@@ -1,3 +1,4 @@
+import { default as React } from 'react';
 import { BaseProps } from '../../types';
 export type MultiSelectDropdownValue = {
     label: string;
@@ -13,7 +14,7 @@ export type MultiSelectDropdownEventValue = {
 export interface MultiSelectInputProps extends BaseProps {
     value?: MultiSelectDropdownValue[];
     items: MultiSelectDropdownValue[];
-    label?: string | JSX.Element;
+    label?: string | React.ReactElement;
     placeholder?: string;
     disabled?: boolean;
     onAddItem?: (ev: MultiSelectDropdownEventValue) => void;
@@ -22,6 +23,6 @@ export interface MultiSelectInputProps extends BaseProps {
     onChangeInput?: (value: string) => void;
 }
 /** @deprecated use the new MultiselectDropdown component instead. */
-export declare function MultiSelectInput(props: MultiSelectInputProps): import("react/jsx-runtime").JSX.Element;
+export declare function MultiSelectInput(props: MultiSelectInputProps): React.JSX.Element;
 export default MultiSelectInput;
 //# sourceMappingURL=multiselect-input.d.ts.map

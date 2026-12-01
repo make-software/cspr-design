@@ -1,4 +1,4 @@
-# Tooltip migration verification
+# React compatibility verification
 
 Use Node 20.20+ or Node 22.12+ (Vite 7), not Node 18.
 
@@ -41,19 +41,3 @@ migration verifies the existing browser/Vite target, not new SSR support.
 
 Generated bundles include upstream FormatJS template-literal trailing spaces;
 source-only `git diff --check` is clean. Do not edit generated vendor strings.
-
-## Release coordination
-
-PR #42 (CLICK-908, `tooltip portal WIP`) overlaps this wrapper with a different
-`react-tooltip` implementation, but retains Reakit in its manifest and lockfile.
-This candidate uses Ariakit and removes Reakit; maintainers must choose/consolidate
-these approaches rather than merge both wrappers independently.
-
-Registry latest was 2.0.6 during verification; master already declares the next
-patch 2.0.7. After review/consolidation and merge, maintainers should release 2.0.7
-(or the next free patch if the registry advances). The existing NPM Publish workflow
-runs on a published GitHub release or manual dispatch. Neither is part of testing.
-Then update the application's direct and transitive lockfile resolutions to the
-published package and rerun strict installation/build/browser verification.
-`@make-software/csprclick-ui@1.12.1` depends on design `^2.0.6`, so 2.0.7 satisfies
-that range without a separate CSPR.click release; confirm the actual app lockfile.
