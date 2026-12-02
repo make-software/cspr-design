@@ -15,8 +15,8 @@ export declare const formatCurrency: (value: number | string, code: string, { pr
 export declare const formatPercentage: (value: number, { precision }?: {
     precision?: number;
 }) => string;
-export declare const formatTimestamp: (value: string) => string;
-export declare const formatTimestampAge: (value: string) => string;
+export declare const formatTimestamp: (value: string, locale?: string) => string;
+export declare const formatTimestampAge: (value: string, locale?: string) => string;
 export declare const formatDate: (value: string | number) => string;
 export declare const formatDateWithWeekday: (value: string) => string;
 export declare const formatDateShort: (value: string) => string;
