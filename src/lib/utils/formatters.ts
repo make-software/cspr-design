@@ -176,14 +176,16 @@ const formatDistance = (token, count, options) => {
 
 export const formatTimestampAge = (value: string, locale = 'en'): string => {
   const date = new Date(value);
+  const language = locale.split('-')[0];
   const isSupportedLanguageAndBrowser =
-    locale !== 'az' && isBrowserSupportRelativeDateFormat;
+    language !== 'az' && isBrowserSupportRelativeDateFormat;
 
   return `${formatDistanceToNowStrict(date, {
     addSuffix: true,
     locale: {
-      ...Locale[locale],
+      ...(Locale[locale] ?? Locale[language] ?? enUS),
       ...(isSupportedLanguageAndBrowser && {
+        code: locale,
         formatDistance,
       }),
     },

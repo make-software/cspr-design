@@ -24,3 +24,15 @@ it('formats timestamps in the given locale', () => {
   expect(formatTimestamp(value, 'uk')).toMatch(/січ/);
   expect(formatTimestampAge(value, 'uk')).toBe('2 год тому');
 });
+
+it('formats relative time in a locale without a bundled date-fns locale', () => {
+  const expected = new Intl.RelativeTimeFormat('de', { style: 'short' })
+    .format(-2, 'hour')
+    .replace('.', '');
+  expect(expected).not.toBe('2 hr ago');
+  expect(formatTimestampAge(value, 'de')).toBe(expected);
+});
+
+it('formats relative time for a region-tagged locale', () => {
+  expect(formatTimestampAge(value, 'uk-UA')).toBe('2 год тому');
+});
