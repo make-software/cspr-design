@@ -27,6 +27,7 @@ export default defineConfig({
         'react-dom',
         'react/jsx-runtime',
         'styled-components',
+        'casper-js-sdk',
       ],
       output: {
         interop: 'compat',
@@ -36,6 +37,7 @@ export default defineConfig({
           'react-dom': 'ReactDOM',
           'react/jsx-runtime': 'jsxRuntime',
           'styled-components': 'styled',
+          'casper-js-sdk': 'CasperSDK',
         },
       },
     },
