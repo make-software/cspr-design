@@ -117,6 +117,7 @@ export const Tooltip = React.forwardRef<
           padding={padding}
           store={tooltip}
           ref={ref}
+          gutter={12}
           {...props}
           id={tooltipId}
         >

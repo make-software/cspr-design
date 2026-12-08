@@ -13,6 +13,16 @@ test('keyboard description, Escape, ref/event composition, focus leaves normally
   await expect(tip).toHaveCSS('opacity', '1');
   await expect(page.locator('body')).toHaveAttribute('data-focused', 'yes');
   await expect(tip).toHaveCSS('padding', '12px');
+  const [anchorBox, tipBox] = await Promise.all([
+    button.boundingBox(),
+    tip.boundingBox(),
+  ]);
+  // Reakit's default gutter, kept after the Ariakit migration.
+  const gap =
+    tipBox!.y > anchorBox!.y
+      ? tipBox!.y - (anchorBox!.y + anchorBox!.height)
+      : anchorBox!.y - (tipBox!.y + tipBox!.height);
+  expect(Math.round(gap)).toBe(12);
   await expect(tip.locator(':scope > div')).toHaveCSS('max-width', '300px');
   await expect(tip).toContainText('Caption');
   await expect(tip).toContainText('Additional details');

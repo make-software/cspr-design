@@ -8,6 +8,7 @@ export interface AccordionProps extends BaseProps {
   backgroundColor?: string;
   renderContent: (renderProps: RenderProps) => React.ReactNode | string;
   disableClickAway?: boolean;
+  /** Initial state only; later changes are ignored. */
   isOpen?: boolean;
 }
 
@@ -27,13 +28,17 @@ const StyledContainer = styled.div(() => ({
   cursor: 'pointer',
 }));
 
+// Omit, because BaseProps.children is `any` and would swallow the render-prop type.
 export function Accordion({
   children,
   renderContent,
   disableClickAway,
+  isOpen: initialIsOpen = false,
   ...props
-}: React.PropsWithChildren<AccordionProps>) {
-  const [isOpen, setIsOpen] = useState(props.isOpen || false);
+}: Omit<AccordionProps, 'children'> & {
+  children: (renderProps: RenderProps) => React.ReactNode;
+}) {
+  const [isOpen, setIsOpen] = useState(initialIsOpen);
 
   const { ref } = useClickAway({
     callback: () => {
@@ -50,9 +55,13 @@ export function Accordion({
         onClick={() => {
           setIsOpen(!isOpen);
         }}
+        role="button"
+        aria-expanded={isOpen}
         tabIndex={0}
         onKeyDown={(ev) => {
-          if (ev.key === 'Enter') {
+          if (ev.target !== ev.currentTarget) return;
+          if (ev.key === 'Enter' || ev.key === ' ') {
+            ev.preventDefault();
             setIsOpen(!isOpen);
           }
         }}
