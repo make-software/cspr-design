@@ -14,6 +14,8 @@ The library's React peers remain unchanged (`^18.3.0`). Development and consumer
 fixtures actually install React/ReactDOM 18.3.1; this is not peer-range widening.
 
 - Unit tests cover null handling and child ref/event/name/description preservation.
+- `npm test` also runs `test:types`: a strict `tsc` pass over `tests/**/*.test-d.tsx`
+  that pins consumer-facing Accordion types (render-prop `children`, wrapper props).
 - Chromium tests load rebuilt distribution JS and exercise keyboard/hover behavior,
   accessible descriptions, Escape/focus/Tab, non-button anchors, ref composition,
   portal rendering, content, opacity, padding and width.

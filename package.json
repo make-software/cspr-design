@@ -22,7 +22,8 @@
     }
   },
   "scripts": {
-    "test": "vitest run",
+    "test": "vitest run && npm run test:types",
+    "test:types": "tsc -p tests/tsconfig.typecheck.json",
     "test:consumer": "node tests/consumer.mjs",
     "test:browser": "npm run build:dist && playwright test",
     "build:dist": "npm run reexport-icons && vite build && npm run copy-assets-vite",
