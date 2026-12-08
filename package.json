@@ -36,6 +36,7 @@
     "@ariakit/react": "^0.4.39",
     "@formatjs/intl": "^3.1.6",
     "big.js": "^7.0.1",
+    "casper-js-sdk": "^5.3.1",
     "copy-to-clipboard": "^3.3.3",
     "date-fns": "^4.1.0",
     "downshift": "^9.0.4",
@@ -50,8 +51,7 @@
   "peerDependencies": {
     "react": "^18.3.0",
     "react-dom": "^18.3.0",
-    "styled-components": "^5.3.11",
-    "casper-js-sdk": "^5.3.1"
+    "styled-components": "^5.3.11"
   },
   "eslintConfig": {
     "extends": [
@@ -102,7 +102,6 @@
     "@vitejs/plugin-react": "^4.7.0",
     "babel-plugin-named-exports-order": "^0.0.2",
     "babel-plugin-styled-components": "2.1.4",
-    "casper-js-sdk": "^5.3.1",
     "eslint-plugin-storybook": "^9.0.18",
     "jsdom": "^26.1.0",
     "prettier": "^3.6.2",
