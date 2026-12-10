@@ -37,6 +37,9 @@ function App() {
         <Tooltip tooltipContent="Text details">
           <span>Text anchor</span>
         </Tooltip>
+        <Tooltip tooltipContent="Near details" gutter={4}>
+          <button>Near</button>
+        </Tooltip>
       </div>
     </ThemeProvider>
   );
