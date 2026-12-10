@@ -58,5 +58,10 @@ describe('Accordion types', () => {
       <Accordion {...props}>{() => <b>{children}</b>}</Accordion>
     );
     <Titled renderContent={() => null}>Title</Titled>;
+
+    const Picked = ({ children }: Pick<AccordionProps, 'children'>) => (
+      <Accordion renderContent={() => null}>{children}</Accordion>
+    );
+    <Picked>{() => null}</Picked>;
   });
 });
