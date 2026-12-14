@@ -96,7 +96,7 @@ export interface CopyProps {
 
 export const Copy = ({
   value,
-  label = 'Copy Public Key',
+  label,
   copiedLabel = 'Copied!',
   variation,
   styles,
@@ -105,7 +105,9 @@ export const Copy = ({
   const [isCopied, setIsCopied] = useState(false);
 
   const copiedIcon = isCopied ? SuccessIcon : CopyIcon;
-  const copiedLabelText = isCopied ? copiedLabel : label;
+  const copiedLabelText = isCopied
+    ? copiedLabel
+    : (label ?? (minified ? 'Copy' : 'Copy Public Key'));
   const copiedLabelStyle = isCopied ? 'green' : 'black';
 
   const handleCopy = (event?: React.MouseEvent<HTMLElement>) => {
@@ -121,14 +123,18 @@ export const Copy = ({
   return (
     <FlexRow style={styles} align="center" itemsSpacing={8}>
       <StyledContainer
-          onClick={handleCopy}
-          isCopied={isCopied}
-          tabIndex={0}
-          onKeyDown={(ev) => {
-              if (ev.key === 'Enter') {
-                  handleCopy();
-              }
-          }}>
+        onClick={handleCopy}
+        isCopied={isCopied}
+        role="button"
+        aria-label={copiedLabelText}
+        tabIndex={0}
+        onKeyDown={(ev) => {
+          if (ev.key === 'Enter' || ev.key === ' ') {
+            ev.preventDefault();
+            handleCopy();
+          }
+        }}
+      >
         <StyledSvgIcon
           variation={variation}
           size={16}

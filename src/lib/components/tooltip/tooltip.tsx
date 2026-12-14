@@ -27,6 +27,8 @@ export interface TooltipProps extends BaseProps {
   children?: React.ReactElement<any> & any;
   monotype?: boolean;
   limitWidth?: boolean | string;
+  /** Distance between the anchor and the tooltip, in px. Defaults to 12. */
+  gutter?: number;
 }
 
 const StyledReactTooltip = styled(
@@ -117,6 +119,7 @@ export const Tooltip = React.forwardRef<
           padding={padding}
           store={tooltip}
           ref={ref}
+          gutter={12}
           {...props}
           id={tooltipId}
         >

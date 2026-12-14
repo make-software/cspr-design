@@ -1,4 +1,22 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Locator } from '@playwright/test';
+
+// Works whether the tooltip opened above or below the anchor.
+async function verticalGap(anchor: Locator, tooltip: Locator) {
+  const [anchorBox, tooltipBox] = await Promise.all([
+    anchor.boundingBox(),
+    tooltip.boundingBox(),
+  ]);
+  if (!anchorBox || !tooltipBox) {
+    throw new Error('Anchor or tooltip is not rendered');
+  }
+  const anchorBottom = anchorBox.y + anchorBox.height;
+  const tooltipBottom = tooltipBox.y + tooltipBox.height;
+  const isTooltipBelow = tooltipBox.y > anchorBox.y;
+  const gap = isTooltipBelow
+    ? tooltipBox.y - anchorBottom
+    : anchorBox.y - tooltipBottom;
+  return Math.round(gap);
+}
 test('keyboard description, Escape, ref/event composition, focus leaves normally', async ({
   page,
 }) => {
@@ -13,6 +31,8 @@ test('keyboard description, Escape, ref/event composition, focus leaves normally
   await expect(tip).toHaveCSS('opacity', '1');
   await expect(page.locator('body')).toHaveAttribute('data-focused', 'yes');
   await expect(tip).toHaveCSS('padding', '12px');
+  // Reakit's default gutter, kept after the Ariakit migration.
+  expect(await verticalGap(button, tip)).toBe(12);
   await expect(tip.locator(':scope > div')).toHaveCSS('max-width', '300px');
   await expect(tip).toContainText('Caption');
   await expect(tip).toContainText('Additional details');
@@ -55,4 +75,13 @@ test('pointer open/close, hoverable content, non-button keyboard anchor', async 
   await page.keyboard.press('Tab');
   await page.keyboard.press('Shift+Tab');
   await expect(page.getByRole('tooltip')).toHaveText('Text details');
+});
+test('gutter prop overrides the default anchor gap', async ({ page }) => {
+  await page.goto('/tests/browser/');
+  const anchor = page.getByRole('button', { name: 'Near' });
+  await anchor.hover();
+  const tip = page.getByRole('tooltip');
+  await expect(tip).toHaveText('Near details');
+  await expect(tip).toHaveCSS('opacity', '1');
+  expect(await verticalGap(anchor, tip)).toBe(4);
 });
