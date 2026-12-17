@@ -4,14 +4,16 @@ Use Node 20.20+ or Node 22.12+ (Vite 7), not Node 18.
 
 ```sh
 npm ci --legacy-peer-deps=false --strict-peer-deps
+npx tsc --noEmit
 npx playwright install --with-deps chromium
 npm test
 npm run test:browser
 npm run test:consumer
 ```
 
-The library's React peers remain unchanged (`^18.3.0`). Development and consumer
-fixtures actually install React/ReactDOM 18.3.1; this is not peer-range widening.
+The library supports React 18.3 and 19. Development uses React 19, and the
+packed-consumer fixture uses React 18.3.1 with the same Playwright version as
+the library checkout.
 
 - Unit tests cover null handling and child ref/event/name/description preservation.
 - `npm test` also runs `test:types`: a strict `tsc` pass over `tests/**/*.test-d.tsx`
@@ -26,9 +28,8 @@ fixtures actually install React/ReactDOM 18.3.1; this is not peer-range widening
 
 ## Baseline limitations (not concealed by these tests)
 
-At upstream base `08e1b5c`, `tsc --noEmit` reports 16 SDK/activity-feed diagnostics.
-The candidate produces byte-identical output. Vite's declaration plugin prints
-these errors but exits successfully; the build is not proof of a green typecheck.
+PR CI runs `tsc --noEmit` separately to catch compiler errors, since Vite's
+declaration build can succeed while reporting diagnostics.
 
 Fresh styled-components 5 dependency resolution has a separate unbounded
 Babel-plugin/React-Native peer conflict. Both build and consumer fixtures explicitly

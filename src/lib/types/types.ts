@@ -264,7 +264,7 @@ export type DeployTransferResult = {
   id: string | null;
   initiator_account_hash: string;
   timestamp?: string;
-  to_account_hash: string;
+  to_account_hash: string | null;
   to_purse: string;
   transform_key?: string;
   to_purse_public_key: string | null;

@@ -1,10 +1,10 @@
 # React 19 upgrade for CSPR.design and CSPR.suite
 
 CSPR.design now develops against React and React DOM 19.3.1 and accepts both
-`^18.3.0` and `^19.0.0` as peers. PR CI checks strict installation, unit tests,
-React 19 development browser tests, and production browser tests against a
-single tarball installed in separate React 18 and 19 consumers. Publication
-and downstream application upgrades are pending.
+`^18.3.0` and `^19.0.0` as peers. PR CI checks strict installation, TypeScript,
+unit tests, React 19 development browser tests, and production browser tests
+against the tarball installed in a React 18 consumer. Publication and
+downstream application upgrades are pending.
 
 ## Dependency decisions
 
@@ -25,8 +25,8 @@ If v5 prevents a clean consumer install or fails runtime/type checks, isolate a 
 
 ## Implementation and release gates
 
-1. **Install with strict peers and track the type-check baseline.** PR CI runs `npm ci --legacy-peer-deps=false --strict-peer-deps` and `npm test`. A repository-wide `tsc --noEmit` check is pending. The [test README](../tests/README.md) records 16 historical SDK and activity-feed diagnostics. The declaration build can succeed while reporting TypeScript errors. Compare the repository-wide results against a fresh React 18 baseline before release.
+1. **Install with strict peers and check TypeScript.** PR CI runs `npm ci --legacy-peer-deps=false --strict-peer-deps`, `npx tsc --noEmit` and `npm test`. The standalone TypeScript check fails CI on compiler errors.
 2. **Verify the source and build in development.** PR CI builds the bundles and runs Playwright against the React 19 development server. The single-select dropdown smoke test checks browser console warnings, console errors and uncaught page errors. Broader console coverage in Playwright and Vitest, React 18 development coverage, and a Storybook build are pending. Storybook has a manually triggered workflow. React, React DOM and their JSX runtime imports are external to the bundles. UMD runtime verification is pending, including how suite consumers supply the React globals. [React 19 upgrade guide](https://react.dev/blog/2024/04/25/react-19-upgrade-guide)
-3. **Verify the packed package in both consumer fixtures.** PR CI builds and packs once, then installs the same tarball with strict peers in isolated React 18.3.1 and locked React 19 fixtures. It checks the installed React and React DOM versions and verifies a single copy each of React, React DOM and styled-components. It type-checks the fixture entry point against the package's existing `types` export, then builds and serves it in production mode for the Chromium tests. Explicit assertions for all three public ref hooks are pending. The fixtures pin `babel-plugin-styled-components@2.1.4`, so a clean install with CSPR.suite's actual dependencies is still pending.
+3. **Verify the packed package.** PR CI installs the tarball with strict peers in an isolated React 18.3.1 fixture. It checks the installed React and React DOM versions, then builds and serves the fixture in production mode for Chromium tests. The fixture uses the same Playwright version as the library checkout. A packed React 19 fixture and consumer type checks for the public ref hooks are pending. The React 18 fixture pins `babel-plugin-styled-components@2.1.4`, so a clean install with CSPR.suite's actual dependencies is still pending.
 4. **Update downstream packages before switching app runtimes.** Publish a backwards-compatible CSPR.design 2.x minor after the gates pass. In the local casper-explorer 3.10.0 snapshot, the app pins design at Git commit ebbcb69, while @make-software/csprclick-ui 2.0.5 pins design at 0c4ef00 and requires React/DOM ^18.3.1. Release a tested click UI version that consumes the published design range and admits both React majors. Replace the app's Git pin and update click UI together. Explorer also locks qrcode.react 3.1.0, whose peers exclude React 19. Target 4.2.0 or a compatible later 4.x, check the app's QR imports and verify QR rendering. [qrcode.react 4.2.0 release](https://github.com/zpao/qrcode.react/releases/tag/v4.2.0)
 5. **Roll through the suite one app at a time.** Recheck each app's current lockfile for React-bound packages, Git pins and duplicate design/styling instances. First verify the new design and click packages on React 18. Then update React, React DOM and their types together, regenerate the app lockfile with strict peers and inspect npm ls react react-dom styled-components @make-software/cspr-design. Require a production build, type-check and browser smoke tests for wallet connection, modal focus, tooltips, QR codes and styled controls before progressing. If an app regresses, restore its previous runtime and lockfile while keeping the verified dual-compatible libraries available.

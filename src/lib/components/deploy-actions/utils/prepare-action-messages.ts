@@ -1,6 +1,7 @@
 import { Deploy, TransactorHashType } from '../../../types/types';
 import { FTEntryPointType } from '../../../types/FTToken';
 import {
+  getDeployAmount,
   getNftTokenIdsFromArguments,
   guardedDeriveSplitDataFromArguments,
 } from '../../../utils/deploy-args';
@@ -61,7 +62,7 @@ export const prepareFtActionMessageDataForDeployDetails = (
 ): MessageData | null => {
   const { entryPoint, args, contractPackage } = deploy;
   const entryPointName = entryPoint?.name || '';
-  const amount = deploy.args.amount?.parsed as string;
+  const amount = getDeployAmount(args.amount);
 
   const actionName = {
     [FTEntryPointType.transfer]: 'Transfer',

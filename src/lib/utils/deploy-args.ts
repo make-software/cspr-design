@@ -3,6 +3,13 @@ import { DeployArgsResult } from '../types/types';
 import { isNonNullable } from './guards';
 import { deriveSplitDataFromNamedKeyValue } from './named-key';
 
+export const getDeployAmount = (amount: DeployArgsResult['amount']) => {
+  const value = typeof amount === 'string' ? amount : amount?.parsed;
+  return typeof value === 'string' || typeof value === 'number'
+    ? String(value)
+    : undefined;
+};
+
 export const getNftTokensQuantityFromArgs = (args: DeployArgsResult) => {
   if (args.token_ids || args.token_metas || args.tokens) {
     return (

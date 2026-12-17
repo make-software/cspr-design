@@ -29,6 +29,7 @@ jobs:
         node-version: ${{ matrix.node-version }}
         cache: 'npm'
     - run: npm ci --legacy-peer-deps=false --strict-peer-deps
+    - run: npx tsc --noEmit
     - run: npm test
     - run: npx playwright install --with-deps chromium
     - run: npm run test:browser
