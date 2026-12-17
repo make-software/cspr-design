@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { ThemeProvider } from 'styled-components';
 import {
   ConfirmationWindow,
+  Dropdown,
   ModalPosition,
   MultiSelectDropdown,
   PaginatedTable,
@@ -45,6 +46,15 @@ function CompatibilityExamples() {
 function App() {
   const ref = useRef<HTMLButtonElement>(null);
   const tipRef = useRef<HTMLDivElement>(null);
+  if (location.search === '?dropdown') {
+    const items = [{ label: 'Casper', value: 'cspr' }];
+    return (
+      <ThemeProvider theme={themeConfig.light}>
+        <Dropdown items={items} value={items[0]} />
+      </ThemeProvider>
+    );
+  }
+
   return (
     <ThemeProvider theme={themeConfig.light}>
       {location.search === '?compatibility' ? (
