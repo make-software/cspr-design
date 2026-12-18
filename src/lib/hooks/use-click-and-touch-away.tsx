@@ -4,7 +4,9 @@ interface ClickAndTouchAwayProps {
   callback: (event: any) => void;
 }
 
-export function useClickAndTouchAway({ callback }: ClickAndTouchAwayProps) {
+export function useClickAndTouchAway({ callback }: ClickAndTouchAwayProps): {
+  ref: { readonly current: HTMLDivElement | null };
+} {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {

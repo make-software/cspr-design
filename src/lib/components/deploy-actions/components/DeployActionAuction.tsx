@@ -1,6 +1,7 @@
 import React from 'react';
 import { AuctionManagerEntryPoint } from 'casper-js-sdk';
 import { deriveAccountInfo } from '../../../utils/account.tsx';
+import { getDeployAmount } from '../../../utils/deploy-args';
 import { useMatchMedia } from '../../../utils/match-media';
 import CsprAmountWithFiat from '../../cspr-amount-with-fiat/cspr-amount-with-fiat';
 import { useDeployActionDataContext } from '../services/deploy-action-context';
@@ -66,7 +67,7 @@ const ValidatorAccountInfo = ({
     avatarSize == undefined
       ? useMatchMedia(['small', 'default'], [])
       : avatarSize;
-  const accountInfo = getAccountInfo(publicKey);
+  const accountInfo = publicKey ? getAccountInfo(publicKey) : undefined;
   const validatorAccountInfo = deriveAccountInfo(
     accountInfo?.account_info || accountInfo?.centralized_account_info,
   );
@@ -109,7 +110,7 @@ const DefaultAuctionAction = ({ deploy }: { deploy: Deploy }) => (
 const ManageAuctionBidAction = ({ deploy }: { deploy: Deploy }) => {
   const { args, timeTransactionCurrencyRate, contractPackage, entryPoint } =
     deploy;
-  const amount = args.amount?.parsed as string;
+  const amount = getDeployAmount(args.amount);
 
   return (
     <FlexRow align={'center'} itemsSpacing={8}>
@@ -141,7 +142,7 @@ const ManageAuctionBidAction = ({ deploy }: { deploy: Deploy }) => {
 const DelegationAuctionAction = ({ deploy }: { deploy: Deploy }) => {
   const { timeTransactionCurrencyRate, entryPoint, args } = deploy;
 
-  const amount = args.amount?.parsed as string;
+  const amount = getDeployAmount(args.amount);
   const initialValidatorPrefix =
     entryPoint?.name === AuctionManagerEntryPoint.delegate ? 'to' : 'from';
 

@@ -1,4 +1,4 @@
-import { ReactNode } from 'react';
+import { default as React, ReactNode } from 'react';
 export interface TableProps {
     renderHeader?: () => ReactNode;
     renderDataHeaders?: () => ReactNode;
@@ -11,6 +11,6 @@ export interface TableProps {
 export declare const TableContainer: import('styled-components').StyledComponent<"div", import('styled-components').DefaultTheme, {
     paddingBottom?: number;
 }, never>;
-export declare function Table(props: TableProps): import("react/jsx-runtime").JSX.Element;
+export declare function Table(props: TableProps): React.JSX.Element;
 export default Table;
 //# sourceMappingURL=table.d.ts.map

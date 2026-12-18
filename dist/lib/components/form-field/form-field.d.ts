@@ -1,4 +1,4 @@
-import { ReactNode } from 'react';
+import { default as React, ReactNode } from 'react';
 import { BaseProps, LabelFontSize } from '../../types';
 export declare enum FormFieldStatus {
     Error = "error",
@@ -12,6 +12,6 @@ export interface FormFieldProps extends BaseProps {
     disabled?: boolean;
     labelFontSize?: LabelFontSize;
 }
-export declare function FormField({ id, label, rightLabel, status, statusText, children, labelFontSize, ...restProps }: FormFieldProps): import("react/jsx-runtime").JSX.Element;
+export declare function FormField({ id, label, rightLabel, status, statusText, children, labelFontSize, ...restProps }: FormFieldProps): React.JSX.Element;
 export default FormField;
 //# sourceMappingURL=form-field.d.ts.map

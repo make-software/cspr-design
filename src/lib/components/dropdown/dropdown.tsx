@@ -262,9 +262,10 @@ export function Dropdown(props: DropdownProps) {
           !isOpen && downshift.openMenu();
         };
 
+        // Downshift's React 18 ref check misidentifies the styled root in React 19.
         return (
           <StyledDropdown
-            {...getRootProps()}
+            {...getRootProps({}, { suppressRefError: true })}
             style={style}
             isFixedDropdown={isFixedDropdown}
           >
@@ -393,7 +394,7 @@ export interface MultiSelectDropdownProps extends BaseProps {
   id?: string;
   value?: MultiDropdownValue[];
   items: MultiDropdownValue[];
-  label?: string | JSX.Element;
+  label?: string | React.ReactElement;
   placeholder?: string;
   disabled?: boolean;
   onChange?: (ev: DropdownEventValue) => void;

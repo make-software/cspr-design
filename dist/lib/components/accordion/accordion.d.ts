@@ -13,6 +13,6 @@ export interface AccordionRenderProps {
 export type AccordionComponentProps = Omit<AccordionProps, 'children'> & {
     children: (renderProps: AccordionRenderProps) => React.ReactNode;
 };
-export declare function Accordion({ children, renderContent, disableClickAway, isOpen: initialIsOpen, ...props }: AccordionComponentProps): import("react/jsx-runtime").JSX.Element;
+export declare function Accordion({ children, renderContent, disableClickAway, isOpen: initialIsOpen, ...props }: AccordionComponentProps): React.JSX.Element;
 export default Accordion;
 //# sourceMappingURL=accordion.d.ts.map

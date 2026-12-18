@@ -1617,6 +1617,8 @@ export const buyMarketDeploy = {
   },
   payment_amount: '20000000000',
   refund_amount: '8518555854',
+  amount: null,
+  currency_cost: 0,
   cost: '20000000000',
   consumed_gas: '8641925528',
   error_message: null,
@@ -1647,7 +1649,6 @@ export const buyMarketDeploy = {
     coingecko_data: null,
     friendlymarket_data: null,
     csprtrade_data: null,
-    token_market_data: null,
   },
   contract: {
     block_height: 5938571,
@@ -1669,13 +1670,13 @@ export const buyMarketDeploy = {
       '328df71fa115f58f6212ab27906c399bdadbe7325014234a975236d5370a1dfb',
     contract_package_hash:
       '186988a7ccd2b5053b78a4c519905058f094f583ba26f885f9ae3df631ae2c24',
-    id: 2662054,
+    id: '2662054',
     name: 'buy_token',
   },
   caller_cspr_name: null,
   transfers: [
     {
-      id: 0,
+      id: '0',
       transfer_index: null,
       initiator_account_hash:
         '102803f72be160c63422103853da0e6630ef99dbd667b37323e4112853dd4b1a',
@@ -1696,7 +1697,7 @@ export const buyMarketDeploy = {
       to_purse_cspr_name: null,
     },
     {
-      id: 0,
+      id: '0',
       transfer_index: null,
       initiator_account_hash:
         '102803f72be160c63422103853da0e6630ef99dbd667b37323e4112853dd4b1a',
@@ -1716,7 +1717,7 @@ export const buyMarketDeploy = {
       to_purse_cspr_name: null,
     },
     {
-      id: 0,
+      id: '0',
       transfer_index: null,
       initiator_account_hash:
         '102803f72be160c63422103853da0e6630ef99dbd667b37323e4112853dd4b1a',
@@ -1738,7 +1739,7 @@ export const buyMarketDeploy = {
       to_purse_cspr_name: null,
     },
     {
-      id: 0,
+      id: '0',
       transfer_index: null,
       initiator_account_hash:
         '102803f72be160c63422103853da0e6630ef99dbd667b37323e4112853dd4b1a',
@@ -1914,7 +1915,6 @@ export const buyMarketDeploy = {
         coingecko_data: null,
         friendlymarket_data: null,
         csprtrade_data: null,
-        token_market_data: null,
       },
       deploy: null,
       from_cspr_name: null,
@@ -2458,6 +2458,8 @@ export const x402Deploy = {
   },
   payment_amount: '14000000000',
   refund_amount: '6383901551',
+  amount: null,
+  currency_cost: 0,
   cost: '14000000000',
   consumed_gas: '5488131265',
   error_message: null,
@@ -2502,7 +2504,6 @@ export const x402Deploy = {
     coingecko_data: null,
     friendlymarket_data: null,
     csprtrade_data: null,
-    token_market_data: null,
   },
   contract: {
     block_height: 7972827,
@@ -2524,7 +2525,7 @@ export const x402Deploy = {
       '30fd09d521a39f015cae4a7f6c7c4d2d7af933816874edf5413b0c5cf266c46d',
     contract_package_hash:
       '9cb429cc8b28384935308571b1c903087ec8e4b32f212040e5d9d6132068bd29',
-    id: 2704737,
+    id: '2704737',
     name: 'transfer_with_authorization',
   },
   caller_cspr_name: null,
@@ -2592,7 +2593,6 @@ export const x402Deploy = {
         coingecko_data: null,
         friendlymarket_data: null,
         csprtrade_data: null,
-        token_market_data: null,
       },
       deploy: null,
       from_cspr_name: null,

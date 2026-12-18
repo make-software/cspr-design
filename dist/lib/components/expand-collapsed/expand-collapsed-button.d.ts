@@ -7,7 +7,7 @@ interface ExpandCollapsedButtonProps {
     onExpand?: (collapsed: boolean) => void;
 }
 export declare const ExpandCollapsedButton: {
-    ({ expandedLabel, collapsedLabel, showArrow, hasTopMargin, onExpand, }: ExpandCollapsedButtonProps): import("react/jsx-runtime").JSX.Element;
+    ({ expandedLabel, collapsedLabel, showArrow, hasTopMargin, onExpand, }: ExpandCollapsedButtonProps): React.JSX.Element;
     displayName: string;
 };
 export default ExpandCollapsedButton;

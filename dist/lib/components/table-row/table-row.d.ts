@@ -1,4 +1,4 @@
-import { MouseEventHandler } from 'react';
+import { default as React, MouseEventHandler } from 'react';
 import { BaseProps } from '../../types';
 export interface TableRowProps extends BaseProps {
     loading?: boolean;
@@ -14,6 +14,6 @@ export declare const StyledTableRow: import('styled-components').StyledComponent
     $loading?: boolean;
     isClickable?: boolean;
 }, never>;
-export declare function TableRow({ loading, ...props }: TableRowProps): import("react/jsx-runtime").JSX.Element;
+export declare function TableRow({ loading, ...props }: TableRowProps): React.JSX.Element;
 export default TableRow;
 //# sourceMappingURL=table-row.d.ts.map

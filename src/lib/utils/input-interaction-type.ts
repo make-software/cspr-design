@@ -5,7 +5,7 @@ export enum InputInteractionType {
     'keyboard'='keyboard'
 }
 
-export const useGetInputInteractionType = () => {
+export const useGetInputInteractionType = (): { current: InputInteractionType } => {
     const inputInteractionTypeRef = useRef<InputInteractionType>(InputInteractionType.mouse);
 
     useEffect(() => {

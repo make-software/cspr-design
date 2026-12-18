@@ -55,6 +55,12 @@ export const PaginatedTable = <Entity,>({
   tableRowType = TableRowType.TextWithAvatar,
   ...props
 }: PaginatedTableProps<Entity>) => {
+  const countHeaderColumns = () => {
+    const header = renderDataHeaders({ sortingProps: {} });
+    return React.isValidElement<{ children?: React.ReactNode }>(header)
+      ? Children.count(header.props.children)
+      : 0;
+  };
   const renderPaginationRow = () => !error && <Pagination {...props} perPage={props.pageSize ?? 10} />;
 
   return (
@@ -68,20 +74,12 @@ export const PaginatedTable = <Entity,>({
       renderData={() =>
         (data == null && !error) || loading ? (
           <TableLoader
-            columnsLength={Children.count(
-              renderDataHeaders({
-                sortingProps: {}!,
-              }).props.children,
-            )}
+            columnsLength={countHeaderColumns()}
             tableRowType={tableRowType}
           />
         ) : error ? (
           <TableError
-            columnsLength={Children.count(
-              renderDataHeaders({
-                sortingProps: {}!,
-              }).props.children,
-            )}
+            columnsLength={countHeaderColumns()}
           />
         ) : data ? (
           renderPaginatedData(data, {

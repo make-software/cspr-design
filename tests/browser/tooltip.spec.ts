@@ -74,7 +74,9 @@ test('pointer open/close, hoverable content, non-button keyboard anchor', async 
   await page.getByText('Text anchor', { exact: true }).focus();
   await page.keyboard.press('Tab');
   await page.keyboard.press('Shift+Tab');
-  await expect(page.getByRole('tooltip')).toHaveText('Text details');
+  await expect(
+    page.getByRole('tooltip', { name: 'Text details', exact: true }),
+  ).toBeVisible();
 });
 test('gutter prop overrides the default anchor gap', async ({ page }) => {
   await page.goto('/tests/browser/');

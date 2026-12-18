@@ -11,7 +11,10 @@ import { Deploy, DeployContractPackageResult } from '../../../types/types';
 import FlexRow from '../../flex-row/flex-row';
 import BodyText from '../../body-text/body-text';
 import Link from '../../link/link';
-import { guardedDeriveSplitDataFromArguments } from '../../../utils/deploy-args';
+import {
+  getDeployAmount,
+  guardedDeriveSplitDataFromArguments,
+} from '../../../utils/deploy-args';
 import Address from '../../address/address';
 import { CLTypeUInt256, CLValueParser } from 'casper-js-sdk';
 
@@ -257,7 +260,7 @@ const BuyTokenAction = ({
     deploy;
   const { csprLiveDomainPath, getContractPackageInfoByHash } =
     useDeployActionDataContext();
-  const amount = args?.amount?.parsed || (args?.amount as string);
+  const amount = getDeployAmount(args?.amount);
   return (
     <FlexRow align={'center'} itemsSpacing={8}>
       <BodyText monotype size={3} wordBreak noWrap variation={'black'}>
@@ -279,7 +282,7 @@ const BuyTokenAction = ({
       </BodyText>
       {amount && (
         <CsprAmountWithFiat
-          amount={amount.toString()}
+          amount={amount}
           rate={timeTransactionCurrencyRate}
         />
       )}
@@ -318,9 +321,10 @@ const DeployActionMarket = ({ deploy }: { deploy: Deploy }) => {
 
   const entryPointName = entryPoint?.name || '';
 
-  const collectionHash = args.collection?.parsed
-    ? guardedDeriveSplitDataFromArguments(args.collection, 'Hash')?.hash
-    : args.collection;
+  const collectionHash =
+    typeof args.collection === 'string'
+      ? args.collection
+      : guardedDeriveSplitDataFromArguments(args.collection, 'Hash')?.hash;
 
   const isOfferAction =
     entryPointName === CsprMarketEntryPoint.accept_offer ||
