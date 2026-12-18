@@ -1,4 +1,5 @@
 import { DeployArgsResult } from '../types/types';
+export declare const getDeployAmount: (amount: DeployArgsResult["amount"]) => string | undefined;
 export declare const getNftTokensQuantityFromArgs: (args: DeployArgsResult) => number | undefined;
 export declare const getNftTokenIdsFromArguments: (args: any) => any[] | null;
 /**

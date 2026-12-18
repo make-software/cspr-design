@@ -1306,6 +1306,8 @@ export declare const buyMarketDeploy: {
     };
     payment_amount: string;
     refund_amount: string;
+    amount: null;
+    currency_cost: number;
     cost: string;
     consumed_gas: string;
     error_message: null;
@@ -1332,7 +1334,6 @@ export declare const buyMarketDeploy: {
         coingecko_data: null;
         friendlymarket_data: null;
         csprtrade_data: null;
-        token_market_data: null;
     };
     contract: {
         block_height: number;
@@ -1349,12 +1350,12 @@ export declare const buyMarketDeploy: {
         action_type_id: null;
         contract_hash: string;
         contract_package_hash: string;
-        id: number;
+        id: string;
         name: string;
     };
     caller_cspr_name: null;
     transfers: ({
-        id: number;
+        id: string;
         transfer_index: null;
         initiator_account_hash: string;
         from_purse: string;
@@ -1370,7 +1371,7 @@ export declare const buyMarketDeploy: {
         from_purse_cspr_name: null;
         to_purse_cspr_name: null;
     } | {
-        id: number;
+        id: string;
         transfer_index: null;
         initiator_account_hash: string;
         from_purse: string;
@@ -1386,7 +1387,7 @@ export declare const buyMarketDeploy: {
         from_purse_cspr_name: null;
         to_purse_cspr_name: null;
     } | {
-        id: number;
+        id: string;
         transfer_index: null;
         initiator_account_hash: string;
         from_purse: string;
@@ -1402,7 +1403,7 @@ export declare const buyMarketDeploy: {
         from_purse_cspr_name: null;
         to_purse_cspr_name: null;
     } | {
-        id: number;
+        id: string;
         transfer_index: null;
         initiator_account_hash: string;
         from_purse: string;
@@ -1524,7 +1525,6 @@ export declare const buyMarketDeploy: {
             coingecko_data: null;
             friendlymarket_data: null;
             csprtrade_data: null;
-            token_market_data: null;
         };
         deploy: null;
         from_cspr_name: null;
@@ -1958,6 +1958,8 @@ export declare const x402Deploy: {
     };
     payment_amount: string;
     refund_amount: string;
+    amount: null;
+    currency_cost: number;
     cost: string;
     consumed_gas: string;
     error_message: null;
@@ -1995,7 +1997,6 @@ export declare const x402Deploy: {
         coingecko_data: null;
         friendlymarket_data: null;
         csprtrade_data: null;
-        token_market_data: null;
     };
     contract: {
         block_height: number;
@@ -2012,7 +2013,7 @@ export declare const x402Deploy: {
         action_type_id: null;
         contract_hash: string;
         contract_package_hash: string;
-        id: number;
+        id: string;
         name: string;
     };
     caller_cspr_name: null;
@@ -2067,7 +2068,6 @@ export declare const x402Deploy: {
             coingecko_data: null;
             friendlymarket_data: null;
             csprtrade_data: null;
-            token_market_data: null;
         };
         deploy: null;
         from_cspr_name: null;
