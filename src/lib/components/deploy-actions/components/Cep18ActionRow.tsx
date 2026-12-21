@@ -2,6 +2,7 @@ import React from 'react';
 import { PrecisionCase } from '../../../utils/currency';
 import { useDeployActionDataContext } from '../services/deploy-action-context';
 import {
+  AccountCentralizedInfo,
   AccountInfoResult,
   DeployContractPackageResult,
   TransactorHashType,
@@ -21,9 +22,13 @@ interface Cep18ActionRowProps {
   from_hash?: string;
   from_public_key?: string | null;
   from_type?: TransactorHashType;
+  from_account_info?: AccountInfoResult | null;
+  from_centralized_account_info?: AccountCentralizedInfo | null;
   to_hash?: string;
   to_public_key?: string | null;
   to_type?: TransactorHashType;
+  to_account_info?: AccountInfoResult | null;
+  to_centralized_account_info?: AccountCentralizedInfo | null;
 }
 
 export const Cep18ActionRow = ({

@@ -1,0 +1,32 @@
+# React 19 upgrade for CSPR.design and CSPR.suite
+
+CSPR.design now develops against React and React DOM 19.3.1 and accepts both
+`^18.3.0` and `^19.0.0` as peers. PR CI checks strict installation, TypeScript,
+unit tests, React 19 development browser tests, and production browser tests
+against the tarball installed in a React 18 consumer. Publication and
+downstream application upgrades are pending.
+
+## Dependency decisions
+
+The starting versions below come from the CSPR.design 2.0.7 checkout and its npm lockfile. A compatible peer range qualifies a package for testing. Runtime and declaration compatibility still need verification.
+
+| Package | Proposed action |
+| --- | --- |
+| React and React DOM | Move development from 18.3.1 to the same exact stable 19.x patch for both packages. Resolve the current patched 19.x at implementation time and commit the lockfile. Widen both public peers from `^18.3.0` to `^18.3.0 \|\| ^19.0.0` once the matrix passes. Keep React supplied by the host. |
+| @types/react and @types/react-dom | Move development to compatible 19.x releases together. Install matching major types in each consumer fixture. Compile the same published declarations against both sets. |
+| @ariakit/react 0.4.39, react-modal 3.16.3, react-inlinesvg 4.2.0 | Their locked peer ranges include 19. Retain the tested versions initially. Raise the manifest floor for react-modal from 3.16.1 to the verified 3.16.3 so older consumer locks pick up the supported release. Exercise tooltips, modal focus restoration and SVG loading. |
+| downshift 9.0.10, react-loading-skeleton 3.5.0 | Their open-ended React peers admit 19. Test keyboard selection and skeleton rendering with the locked versions. |
+| styled-components 5.3.11, @types/styled-components 5.1.34, babel-plugin-styled-components 2.1.4 | Keep v5 for the first compatibility trial. Its broad peers allow 19, but the existing consumer fixture pins the Babel plugin to avoid a fresh-install peer conflict. Test a clean install with the suite's actual dependencies as well as the pinned fixture. Inspect react-is resolution and verify theme context, styled refs and DOM prop forwarding. The library currently lists styled-components as both a dependency and a peer. Verify that library and app share one instance. |
+| Testing Library React 16.3.0, DOM 10.x, Storybook React/Vite 9.1.0 | The locked React adapters admit 19. Run tests and build Storybook on the existing toolchain first. Keep Storybook core, renderer and addons aligned if a fix requires updating them. |
+| Vite 7 and its plugins, TypeScript 5.x, Vitest, jsdom, Playwright and remaining tooling | Retain the lockfile versions for the initial build. Update individual tools if declaration generation, browser tests or their own peer requirements expose an incompatibility. |
+| FormatJS, big.js, casper-js-sdk, copy-to-clipboard, date-fns, facepaint, i18next and web-vitals | Schedule independent upgrades separately. These packages have no React peer constraint in the current lockfile. Treat any existing SDK type errors as a distinct baseline. |
+
+If v5 prevents a clean consumer install or fails runtime/type checks, isolate a styled-components v6 migration. Remove the separate v5 typings, migrate theme and styled helper types, check prop filtering and nested selectors, and verify shared ThemeProvider behavior across design, click UI and the app. A v6-only peer would break current v5 consumers and needs a coordinated major release. [styled-components migration guide](https://styled-components.com/docs/faqs#what-do-i-need-to-do-to-migrate-to-v6)
+
+## Implementation and release gates
+
+1. **Install with strict peers and check TypeScript.** PR CI runs `npm ci --legacy-peer-deps=false --strict-peer-deps`, `npx tsc --noEmit` and `npm test`. The standalone TypeScript check fails CI on compiler errors.
+2. **Verify the source and build in development.** PR CI builds the bundles and runs Playwright against the React 19 development server. The single-select dropdown smoke test checks browser console warnings, console errors and uncaught page errors. Broader console coverage in Playwright and Vitest, React 18 development coverage, and a Storybook build are pending. Storybook has a manually triggered workflow. React, React DOM and their JSX runtime imports are external to the bundles. UMD runtime verification is pending, including how suite consumers supply the React globals. [React 19 upgrade guide](https://react.dev/blog/2024/04/25/react-19-upgrade-guide)
+3. **Verify the packed package.** PR CI installs the tarball with strict peers in an isolated React 18.3.1 fixture. It checks the installed React and React DOM versions, then builds and serves the fixture in production mode for Chromium tests. The fixture uses the same Playwright version as the library checkout. A packed React 19 fixture and consumer type checks for the public ref hooks are pending. The React 18 fixture pins `babel-plugin-styled-components@2.1.4`, so a clean install with CSPR.suite's actual dependencies is still pending.
+4. **Update downstream packages before switching app runtimes.** Publish a backwards-compatible CSPR.design 2.x minor after the gates pass. In the local casper-explorer 3.10.0 snapshot, the app pins design at Git commit ebbcb69, while @make-software/csprclick-ui 2.0.5 pins design at 0c4ef00 and requires React/DOM ^18.3.1. Release a tested click UI version that consumes the published design range and admits both React majors. Replace the app's Git pin and update click UI together. Explorer also locks qrcode.react 3.1.0, whose peers exclude React 19. Target 4.2.0 or a compatible later 4.x, check the app's QR imports and verify QR rendering. [qrcode.react 4.2.0 release](https://github.com/zpao/qrcode.react/releases/tag/v4.2.0)
+5. **Roll through the suite one app at a time.** Recheck each app's current lockfile for React-bound packages, Git pins and duplicate design/styling instances. First verify the new design and click packages on React 18. Then update React, React DOM and their types together, regenerate the app lockfile with strict peers and inspect npm ls react react-dom styled-components @make-software/cspr-design. Require a production build, type-check and browser smoke tests for wallet connection, modal focus, tooltips, QR codes and styled controls before progressing. If an app regresses, restore its previous runtime and lockfile while keeping the verified dual-compatible libraries available.

@@ -23,7 +23,7 @@ export const NftCollectionIdentifier = ({
         hash={contractPackage.contract_package_hash}
         tooltipCaption={'Contract Package Hash'}
         extendedLine={{
-          title: contractPackage?.name,
+          title: contractPackage?.name ?? undefined,
           caption: 'Contract name',
         }}
       >

@@ -6,6 +6,6 @@ declare const TooltipWithExtendedInfo: ({ extendedLine, hash, tooltipCaption, ch
         title: string | undefined;
         caption: string;
     };
-}>) => import("react/jsx-runtime").JSX.Element;
+}>) => React.JSX.Element;
 export default TooltipWithExtendedInfo;
 //# sourceMappingURL=tooltip-with-extended-info.d.ts.map

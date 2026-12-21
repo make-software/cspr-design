@@ -1,3 +1,4 @@
+import { default as React } from 'react';
 import { DataResponse, Deploy, GetDeployResult } from '../../../types/types';
 interface DeployAssociatedKeysActionProps {
     deploy: Deploy;
@@ -6,6 +7,6 @@ interface DeployAssociatedKeysActionProps {
     }> | undefined | null;
     renderAsResultAction?: boolean;
 }
-declare const DeployActionAssociatedKeys: ({ deploy, deployRawData, renderAsResultAction, }: DeployAssociatedKeysActionProps) => import("react/jsx-runtime").JSX.Element;
+declare const DeployActionAssociatedKeys: ({ deploy, deployRawData, renderAsResultAction, }: DeployAssociatedKeysActionProps) => React.JSX.Element;
 export default DeployActionAssociatedKeys;
 //# sourceMappingURL=DeployActionAssociatedKeys.d.ts.map

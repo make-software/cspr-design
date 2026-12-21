@@ -203,9 +203,7 @@ export const ActivityFeedItem = ({
   } = deploy;
 
   const callerPublicKey = deploy.callerPublicKey || deploy.callerHash;
-  const accountInfo = getAccountInfo<AccountInfoResult>(
-    callerPublicKey || callerHash,
-  );
+  const accountInfo = getAccountInfo(callerPublicKey || callerHash);
 
   const accountInfoDetails = deriveAccountInfo(
     accountInfo?.account_info || accountInfo?.centralized_account_info,

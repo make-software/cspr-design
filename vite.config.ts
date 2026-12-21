@@ -13,6 +13,9 @@ export default defineConfig({
     svgr(),
     dts({ tsconfigPath: './tsconfig.json' }),
   ],
+  esbuild: {
+    legalComments: 'inline',
+  },
   build: {
     copyPublicDir: false,
     lib: {

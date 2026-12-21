@@ -1,3 +1,4 @@
+import { default as React } from 'react';
 export declare const contractTypes: {
     1: string;
     2: string;
@@ -12,5 +13,5 @@ export declare const contractTypes: {
 };
 export declare const ContractTypeName: ({ contractTypeId, }: {
     contractTypeId: number | null;
-}) => import("react/jsx-runtime").JSX.Element;
+}) => React.JSX.Element;
 //# sourceMappingURL=contract-type-name.d.ts.map

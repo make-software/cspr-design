@@ -1,3 +1,4 @@
+import { default as React } from 'react';
 import { AvatarProps } from '../avatar/avatar';
 import { DeployContractPackageResult } from '../../types/types';
 import { HashLength } from '../../utils/formatters';
@@ -13,6 +14,6 @@ interface ContractIdentifierProps {
     loading?: boolean;
     path: string;
 }
-export declare const ContractIdentifier: ({ withName, ...props }: ContractIdentifierProps) => import("react/jsx-runtime").JSX.Element;
+export declare const ContractIdentifier: ({ withName, ...props }: ContractIdentifierProps) => React.JSX.Element;
 export {};
 //# sourceMappingURL=contract-identifier.d.ts.map
